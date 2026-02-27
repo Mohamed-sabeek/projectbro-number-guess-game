@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number!</title>
+    <meta name="description"
+        content="A fun and bright number guessing game. Try to guess the secret number between 1 and 100!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Floating shapes background -->
+    <div class="bg-shapes">
+        <span class="shape shape-1"></span>
+        <span class="shape shape-2"></span>
+        <span class="shape shape-3"></span>
+        <span class="shape shape-4"></span>
+        <span class="shape shape-5"></span>
+    </div>
+
+    <div class="game-container">
+        <!-- Header -->
+        <div class="game-header">
+            <div class="header-emoji">🎯</div>
+            <h1>Guess the Number!</h1>
+            <p class="header-subtitle">I'm thinking of a number between <strong>1</strong> and <strong>100</strong></p>
+        </div>
+
+        <!-- Game Body -->
+        <div class="game-body">
+
+            <!-- Input Area -->
+            <form class="input-area" id="game-form" novalidate>
+                <div class="input-wrapper">
+                    <input type="number" id="guess-input" min="1" max="100" placeholder="?"
+                        aria-label="Enter your guess (1 to 100)" autocomplete="off">
+                </div>
+                <button type="submit" class="guess-btn" id="guess-btn">
+                    <span class="btn-text">Guess!</span>
+                    <span class="btn-icon">🚀</span>
+                </button>
+            </form>
+
+            <!-- Feedback Area -->
+            <div class="feedback-area" id="feedback-area">
+                <div class="feedback-card" id="feedback-card" aria-live="polite">
+                    <span class="feedback-emoji" id="feedback-emoji">🤔</span>
+                    <p class="feedback-text" id="feedback-text">Take your best shot!</p>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="stats-row">
+                <div class="stat-card" id="stat-attempts">
+                    <span class="stat-label">Attempts</span>
+                    <span class="stat-value" id="attempts-count">0</span>
+                </div>
+                <div class="stat-card" id="stat-best">
+                    <span class="stat-label">Best Score</span>
+                    <span class="stat-value" id="best-score">—</span>
+                </div>
+            </div>
+
+            <!-- Previous Guesses -->
+            <div class="guesses-area" id="guesses-area">
+                <p class="guesses-label">Your guesses:</p>
+                <div class="guesses-list" id="guesses-list"></div>
+            </div>
+
+            <!-- Play Again (hidden initially) -->
+            <button type="button" class="play-again-btn" id="play-again-btn">
+                🔄 Play Again
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <div class="game-footer">
+            <p>© 2026 Number Guessing Game</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

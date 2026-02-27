@@ -1,0 +1,679 @@
+/* ============================================
+   Number Guessing Game — Bright & Fun Stylesheet
+   ============================================ */
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #FF6B6B;
+    --primary-light: #FF8E8E;
+    --primary-dark: #E84545;
+    --secondary: #4ECDC4;
+    --secondary-light: #7EDDD7;
+    --secondary-dark: #36B5AC;
+    --accent: #FFE66D;
+    --accent-dark: #FFD93D;
+    --purple: #A78BFA;
+    --purple-light: #C4B5FD;
+    --success: #10B981;
+    --success-light: #34D399;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --too-high: #FF6B6B;
+    --too-low: #60A5FA;
+    --bg-1: #FF6B6B;
+    --bg-2: #FFE66D;
+    --bg-3: #4ECDC4;
+    --bg-4: #A78BFA;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --card-blur: 20px;
+    --card-shadow: 0 24px 80px rgba(0, 0, 0, 0.12);
+    --text-dark: #1E293B;
+    --text-mid: #64748B;
+    --text-light: #94A3B8;
+    --radius: 20px;
+    --radius-sm: 14px;
+    --radius-xs: 10px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(-45deg, #FF6B6B, #FFE66D, #4ECDC4, #A78BFA, #FF6B6B);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    25% {
+        background-position: 50% 100%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    75% {
+        background-position: 50% 0%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* --- Floating Background Shapes --- */
+.bg-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+}
+
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    background: #fff;
+    top: -80px;
+    right: -60px;
+    animation: floatShape 8s ease-in-out infinite;
+}
+
+.shape-2 {
+    width: 200px;
+    height: 200px;
+    background: #fff;
+    bottom: -50px;
+    left: -40px;
+    animation: floatShape 10s ease-in-out infinite reverse;
+}
+
+.shape-3 {
+    width: 150px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.8);
+    top: 40%;
+    left: 10%;
+    animation: floatShape 12s ease-in-out infinite 2s;
+}
+
+.shape-4 {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.6);
+    top: 20%;
+    right: 15%;
+    animation: floatShape 9s ease-in-out infinite 1s;
+}
+
+.shape-5 {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.5);
+    bottom: 20%;
+    right: 25%;
+    animation: floatShape 11s ease-in-out infinite 3s;
+}
+
+@keyframes floatShape {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    33% {
+        transform: translateY(-25px) rotate(5deg) scale(1.05);
+    }
+
+    66% {
+        transform: translateY(15px) rotate(-3deg) scale(0.95);
+    }
+}
+
+/* --- Game Container --- */
+.game-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 460px;
+    background: var(--card-bg);
+    backdrop-filter: blur(var(--card-blur));
+    -webkit-backdrop-filter: blur(var(--card-blur));
+    border-radius: 28px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+    animation: cardEntrance 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* --- Header --- */
+.game-header {
+    background: linear-gradient(135deg, var(--primary), #FF8E53);
+    color: #fff;
+    text-align: center;
+    padding: 28px 24px 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: -10%;
+    width: 120%;
+    height: 40px;
+    background: var(--card-bg);
+    border-radius: 50% 50% 0 0;
+}
+
+.header-emoji {
+    font-size: 3rem;
+    margin-bottom: 6px;
+    animation: bounce 2s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.game-header h1 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-subtitle {
+    font-size: 0.92rem;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-top: 4px;
+}
+
+.header-subtitle strong {
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 1px 8px;
+    border-radius: 6px;
+}
+
+/* --- Game Body --- */
+.game-body {
+    padding: 30px 24px 20px;
+}
+
+/* --- Input Area --- */
+.input-area {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.input-wrapper {
+    flex: 1;
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 3px solid #E2E8F0;
+    border-radius: var(--radius-sm);
+    background: #F8FAFC;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-align: center;
+    outline: none;
+    transition: var(--transition);
+    letter-spacing: 2px;
+}
+
+.input-wrapper input::placeholder {
+    color: var(--text-light);
+    font-weight: 500;
+    letter-spacing: normal;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 0 0 5px rgba(255, 107, 107, 0.15);
+    transform: scale(1.02);
+}
+
+/* Hide number spinners */
+.input-wrapper input::-webkit-outer-spin-button,
+.input-wrapper input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+.input-wrapper input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* --- Guess Button --- */
+.guess-btn {
+    padding: 16px 24px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+}
+
+.guess-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.guess-btn:hover::before {
+    left: 100%;
+}
+
+.guess-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+.guess-btn:active {
+    transform: scale(0.96);
+}
+
+.guess-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+/* --- Feedback Area --- */
+.feedback-area {
+    margin-bottom: 20px;
+}
+
+.feedback-card {
+    text-align: center;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #F1F5F9, #E2E8F0);
+    transition: var(--transition);
+    animation: feedbackPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.feedback-card.too-high {
+    background: linear-gradient(135deg, #FEE2E2, #FECACA);
+}
+
+.feedback-card.too-low {
+    background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+}
+
+.feedback-card.correct {
+    background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+    animation: winPulse 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes feedbackPop {
+    0% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes winPulse {
+    0% {
+        transform: scale(0.8);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.feedback-emoji {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.feedback-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* --- Stats Row --- */
+.stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 14px 12px;
+    border-radius: var(--radius-xs);
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+/* --- Previous Guesses --- */
+.guesses-area {
+    margin-bottom: 16px;
+    display: none;
+}
+
+.guesses-area.visible {
+    display: block;
+    animation: feedbackPop 0.3s ease;
+}
+
+.guesses-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.guesses-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.guess-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    animation: tagPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes tagPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.guess-tag.high {
+    background: #FEE2E2;
+    color: var(--too-high);
+}
+
+.guess-tag.low {
+    background: #DBEAFE;
+    color: var(--too-low);
+}
+
+.guess-tag.correct {
+    background: #D1FAE5;
+    color: var(--success);
+}
+
+/* --- Play Again Button --- */
+.play-again-btn {
+    display: none;
+    width: 100%;
+    padding: 16px 24px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 8px;
+}
+
+.play-again-btn.visible {
+    display: block;
+    animation: feedbackPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.play-again-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(78, 205, 196, 0.4);
+}
+
+.play-again-btn:active {
+    transform: scale(0.97);
+}
+
+/* --- Shake Animation (wrong guess) --- */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    15% {
+        transform: translateX(-8px);
+    }
+
+    30% {
+        transform: translateX(8px);
+    }
+
+    45% {
+        transform: translateX(-6px);
+    }
+
+    60% {
+        transform: translateX(6px);
+    }
+
+    75% {
+        transform: translateX(-3px);
+    }
+
+    90% {
+        transform: translateX(3px);
+    }
+}
+
+.shake {
+    animation: shake 0.5s ease;
+}
+
+/* --- Confetti burst on win --- */
+@keyframes confettiBurst {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.3) rotate(180deg);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1) rotate(360deg);
+        opacity: 1;
+    }
+}
+
+.confetti-burst {
+    animation: confettiBurst 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- Footer --- */
+.game-footer {
+    text-align: center;
+    padding: 14px 20px;
+    background: rgba(241, 245, 249, 0.8);
+    border-top: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.game-footer p {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .game-container {
+        border-radius: 22px;
+    }
+
+    .game-header {
+        padding: 22px 18px 20px;
+    }
+
+    .game-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .header-emoji {
+        font-size: 2.4rem;
+    }
+
+    .game-body {
+        padding: 24px 18px 16px;
+    }
+
+    .input-area {
+        flex-direction: column;
+    }
+
+    .guess-btn {
+        justify-content: center;
+        padding: 14px 20px;
+    }
+
+    .input-wrapper input {
+        font-size: 1.2rem;
+        padding: 14px 16px;
+    }
+
+    .stat-value {
+        font-size: 1.3rem;
+    }
+}
